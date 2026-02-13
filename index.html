@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Open When Alone 💌</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: black;
+  color: white;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 90%;
+}
+
+button {
+  padding: 12px 28px;
+  font-size: 16px;
+  border: none;
+  border-radius: 30px;
+  margin: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yes {
+  background-color: #ff4d6d;
+  color: white;
+}
+
+#yes:hover {
+  background-color: #ff1e4d;
+}
+
+#no {
+  background-color: white;
+  color: #ff4d6d;
+  position: relative;
+}
+
+input {
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+  text-align: center;
+}
+
+.letter {
+  margin-top: 20px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 8px red; }
+  to { text-shadow: 0 0 25px pink; }
+}
+
+@keyframes fall {
+  to { transform: translateY(100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="passwordPage">
+  <h2>This is only for you 💖</h2>
+  <p>Enter our secret code</p>
+  <input type="password" id="passInput" placeholder="Enter password">
+  <br><br>
+  <button onclick="checkPassword()">Unlock ❤️</button>
+</div>
+
+<div class="container" id="mainPage" style="display:none;">
+  <h1>Areeba ✨</h1>
+  <h3>Will You Be My Valentine Forever? 💘</h3>
+
+  <button id="yes" onclick="yesClick()">Yes 💖</button>
+  <button id="no" onmouseover="moveButton()">No 😒</button>
+
+  <div class="letter">
+    From the first moment I saw you,
+    I knew my life was changing forever.
+    You are my peace, my happiness,
+    and my forever Valentine.
+  </div>
+</div>
+
+<iframe 
+  id="ytplayer"
+  width="0"
+  height="0"
+  frameborder="0"
+  allow="autoplay"
+  allowfullscreen>
+</iframe>
+
+<script>
+function checkPassword() {
+  var pass = document.getElementById("passInput").value;
+  if(pass === "3117") {
+    document.getElementById("passwordPage").style.display = "none";
+    document.getElementById("mainPage").style.display = "block";
+
+    document.getElementById("ytplayer").src =
+      "https://www.youtube.com/embed/2Vv-BfVoq4g?autoplay=1&start=21&loop=1&playlist=2Vv-BfVoq4g";
+  } else {
+    alert("Wrong password 😏");
+  }
+}
+
+function yesClick() {
+  document.getElementById("mainPage").innerHTML = `
+    <h1 style="animation: glow 1.5s infinite alternate;">
+      I LOVE YOU FOREVER ❤️✨
+    </h1>
+  `;
+  startHearts();
+}
+
+function moveButton() {
+  var button = document.getElementById("no");
+  var maxWidth = window.innerWidth - 150;
+  var maxHeight = window.innerHeight - 100;
+  button.style.position = "absolute";
+  button.style.left = Math.random() * maxWidth + "px";
+  button.style.top = Math.random() * maxHeight + "px";
+}
+
+function startHearts() {
+  setInterval(function() {
+    let heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.style.position = "fixed";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = "-10px";
+    heart.style.fontSize = Math.random()*15 + 15 + "px";
+    heart.style.animation = "fall 4s linear";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+  }, 400);
+}
+</script>
+
+</body>
+</html>
